@@ -2697,7 +2697,14 @@ function ContactModal({ open, onClose, playBlip }) {
             <CheckCircle2 className="w-12 h-12 text-cyan-400 mx-auto mb-4" />
             <h3 className="font-space text-2xl font-bold text-white mb-2">Transmission Logged</h3>
             <p className="text-slate-300 text-sm mb-6">
-              Thanks, {form.name || 'there'}. Your message has been captured in this preview session. You can also connect directly via GitHub.
+              Thanks, {form.name || 'there'}. Your message has been captured in this preview session. You can also reach me directly at{' '}
+              <a
+                href="mailto:malhotraojas123@gmail.com"
+                className="text-cyan-300 hover:underline"
+              >
+                malhotraojas123@gmail.com
+              </a>{' '}
+              or connect via LinkedIn and GitHub.
             </p>
             <button
               type="button"
@@ -3104,25 +3111,41 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-              <div className="p-4 rounded-xl bg-[#090E18]/90 border border-white/10 text-left">
-                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-400 uppercase mb-1">
-                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>EMAIL (PLACEHOLDER)</span>
+              <a
+                href="mailto:malhotraojas123@gmail.com"
+                onClick={() => playBlip(660, 0.05)}
+                className="p-4 rounded-xl bg-[#090E18]/90 border border-cyan-400/35 hover:border-cyan-300 text-left transition-colors"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] text-cyan-400 uppercase mb-1">
+                  <span className="flex items-center gap-2">
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>EMAIL</span>
+                  </span>
+                  <ExternalLink className="w-3 h-3" />
                 </div>
-                <div className="font-mono text-xs text-slate-200 truncate">
-                  ojas.malhotra@example.com
+                <div className="font-mono text-xs text-white truncate">
+                  malhotraojas123@gmail.com
                 </div>
-              </div>
+              </a>
 
-              <div className="p-4 rounded-xl bg-[#090E18]/90 border border-white/10 text-left">
-                <div className="flex items-center gap-2 font-mono text-[10px] text-slate-400 uppercase mb-1">
-                  <Linkedin className="w-3.5 h-3.5 text-violet-400" />
-                  <span>LINKEDIN (PLACEHOLDER)</span>
+              <a
+                href="https://www.linkedin.com/in/ojas-malhotra-05b0b5287/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playBlip(660, 0.05)}
+                className="p-4 rounded-xl bg-[#090E18]/90 border border-violet-400/35 hover:border-violet-300 text-left transition-colors"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] text-violet-400 uppercase mb-1">
+                  <span className="flex items-center gap-2">
+                    <Linkedin className="w-3.5 h-3.5" />
+                    <span>LINKEDIN</span>
+                  </span>
+                  <ExternalLink className="w-3 h-3" />
                 </div>
-                <div className="font-mono text-xs text-slate-200 truncate">
-                  linkedin.com/in/placeholder
+                <div className="font-mono text-xs text-white truncate">
+                  linkedin.com/in/ojas-malhotra-05b0b5287
                 </div>
-              </div>
+              </a>
 
               <a
                 href="https://github.com/ojas-codes"

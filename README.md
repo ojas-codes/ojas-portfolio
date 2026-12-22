@@ -103,3 +103,5 @@ npm run dev
 
 **Ojas Malhotra**  
 - GitHub: [@ojas-codes](https://github.com/ojas-codes)
+- LinkedIn: [Ojas Malhotra](https://www.linkedin.com/in/ojas-malhotra-05b0b5287/)
+- Email: [malhotraojas123@gmail.com](mailto:malhotraojas123@gmail.com)
