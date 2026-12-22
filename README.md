@@ -50,7 +50,9 @@ An interactive, 3D-enhanced personal developer portfolio built with **React 19**
 ```text
 ojas-portfolio/
 ├── public/
-│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   ├── favicon.ico
+│   ├── favicon.png
 │   └── icons.svg
 ├── src/
 │   ├── assets/             # Portrait and vector assets
