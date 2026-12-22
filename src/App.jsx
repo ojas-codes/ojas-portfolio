@@ -19,7 +19,10 @@ import {
   Calendar,
   Cpu,
   Sparkles,
-  RotateCcw
+  RotateCcw,
+  Database,
+  BarChart3,
+  FlaskConical
 } from 'lucide-react';
 
 // lucide-react v1 removed brand icons, so these are defined locally.
@@ -197,6 +200,33 @@ const PROJECTS_DATA = [
       'FastAPI'
     ],
     githubUrl: 'https://github.com/ojas-codes/research-pilot'
+  },
+  {
+    id: 'novaflow',
+    index: '02',
+    badge: 'ANALYTICS PLATFORM',
+    title: 'NovaFlow Revenue Analytics',
+    subtitle: 'SAAS REVENUE & RETENTION INTELLIGENCE',
+    description:
+      'End-to-end SaaS growth, churn diagnostics, unit economics, and A/B experimentation analytics platform powered by a PostgreSQL 16 star-schema warehouse and interactive executive BI dashboard.',
+    features: [
+      'PostgreSQL 16 star-schema data warehouse with automated ETL quality audit',
+      '6 production SQL analytics scripts (MRR waterfall, NRR/GRR, cohort retention, RFM health)',
+      'Statistical A/B experimentation engine (SRM check, Z-tests, Chi-square, subgroup lift)',
+      'Interactive 6-tab Executive BI Dashboard with live slice filters and cohort heatmap',
+      'Churn driver diagnostics and 30-day pre-churn usage decay early-warning model'
+    ],
+    tech: [
+      'Python',
+      'PostgreSQL 16',
+      'SQL',
+      'A/B Testing',
+      'ETL',
+      'BI Dashboard',
+      'Docker'
+    ],
+    githubUrl: 'https://github.com/ojas-codes/novaflow-revenue-analytics',
+    liveUrl: 'https://ojas-codes.github.io/novaflow-revenue-analytics/'
   }
 ];
 
@@ -2191,6 +2221,63 @@ const ResearchPilotDiagram = memo(function ResearchPilotDiagram() {
   );
 });
 
+const NovaFlowDiagram = memo(function NovaFlowDiagram() {
+  return (
+    <div className="relative w-full h-full min-h-[290px] sm:min-h-[340px] rounded-xl bg-[#06090F] border border-violet-400/25 p-5 sm:p-6 flex flex-col justify-between overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(168,85,247,0.12)_0%,rgba(34,211,238,0.07)_50%,transparent_78%)]" />
+
+      <div className="relative z-10 flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-slate-400 uppercase pb-3 border-b border-white/10">
+        <span>PIPELINE // SAAS ANALYTICS DW</span>
+        <span className="text-violet-300 flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
+          POSTGRESQL 16
+        </span>
+      </div>
+
+      {/* 3-Stage Architecture Pipeline */}
+      <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-center my-6">
+        <div className="space-y-2.5">
+          <div className="p-3 rounded-lg bg-[#0B1220] border border-cyan-400/25 text-center">
+            <div className="font-mono text-[11px] font-semibold text-cyan-300">RAW LOGS</div>
+            <div className="font-mono text-[9px] text-slate-400 mt-0.5">BILLING · USAGE · A/B</div>
+          </div>
+          <div className="p-3 rounded-lg bg-[#0B1220] border border-violet-400/25 text-center">
+            <div className="font-mono text-[11px] font-semibold text-violet-300">ETL &amp; AUDIT</div>
+            <div className="font-mono text-[9px] text-slate-400 mt-0.5">CLEAN · QUARANTINE</div>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-lg bg-violet-500/10 border border-violet-400/50 text-center shadow-[0_0_24px_rgba(168,85,247,0.16)]">
+          <Database className="w-5 h-5 text-violet-300 mx-auto mb-1.5" />
+          <div className="font-mono text-xs text-white font-bold tracking-wider">STAR SCHEMA</div>
+          <div className="font-mono text-[9px] text-violet-200/80 mt-1">6 SQL ANALYTICS</div>
+        </div>
+
+        <div className="space-y-2.5">
+          <div className="p-3 rounded-lg bg-[#0B1220] border border-violet-400/35 text-center">
+            <FlaskConical className="w-3.5 h-3.5 text-violet-300 mx-auto mb-1" />
+            <div className="font-mono text-[11px] font-semibold text-violet-200">STATS ENGINE</div>
+            <div className="font-mono text-[9px] text-slate-400 mt-0.5">SRM · Z-TEST · LTV</div>
+          </div>
+          <div className="p-3 rounded-lg bg-[#0B1220] border border-cyan-400/35 text-center">
+            <BarChart3 className="w-3.5 h-3.5 text-cyan-300 mx-auto mb-1" />
+            <div className="font-mono text-[11px] font-semibold text-cyan-200">EXECUTIVE BI</div>
+            <div className="font-mono text-[9px] text-slate-400 mt-0.5">6-TAB DASHBOARD</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative z-10 space-y-2.5">
+        <div className="h-[1px] w-full bg-gradient-to-r from-violet-400/60 via-cyan-400/60 to-violet-400/60" />
+        <div className="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase">
+          <span>INGEST → MODEL → TEST → VISUALIZE</span>
+          <span className="text-cyan-300">LIVE_BI_DASHBOARD</span>
+        </div>
+      </div>
+    </div>
+  );
+});
+
 const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBlip }) {
   const cardRef = useRef(null);
   const tiltRef = useRef({ tx: 0, ty: 0, cx: 0, cy: 0, rafId: 0, lastTime: 0, rect: null });
@@ -2272,7 +2359,7 @@ const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBli
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <div className="lg:col-span-6 flex">
-          <ResearchPilotDiagram />
+          {project.id === 'novaflow' ? <NovaFlowDiagram /> : <ResearchPilotDiagram />}
         </div>
 
         <div className="lg:col-span-6 flex flex-col justify-between">
@@ -2320,7 +2407,7 @@ const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBli
               ))}
             </div>
 
-            <div>
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -2333,6 +2420,20 @@ const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBli
                 <span>VIEW ON GITHUB</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
+
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playBlip?.(740, 0.06)}
+                  title={`Open ${project.title} live dashboard`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-cyan-400/45 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-space text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>LIVE DASHBOARD</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -3004,7 +3105,7 @@ export default function App() {
         </section>
 
         {/* ==================================================================== */}
-        {/* SECTION 4: FEATURED PROJECT (FLAGSHIP SHOWCASE — RESEARCHPILOT ONLY) */}
+        {/* SECTION 4: FEATURED PROJECTS (FLAGSHIP SHOWCASES)                    */}
         {/* ==================================================================== */}
         <section
           id="projects"
@@ -3013,16 +3114,18 @@ export default function App() {
           <div className="max-w-7xl mx-auto">
             <div className="mb-12">
               <span className="font-mono text-xs text-violet-400 tracking-widest uppercase block mb-3">
-                [ 03 // FLAGSHIP_SYSTEM ]
+                [ 03 // FEATURED_SYSTEMS ]
               </span>
               <h2 className="font-space text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                Featured Project.
+                Featured Projects.
               </h2>
             </div>
 
-            {PROJECTS_DATA.map((project) => (
-              <FlagshipProjectCard key={project.id} project={project} playBlip={playBlip} />
-            ))}
+            <div className="space-y-8">
+              {PROJECTS_DATA.map((project) => (
+                <FlagshipProjectCard key={project.id} project={project} playBlip={playBlip} />
+              ))}
+            </div>
           </div>
         </section>
 

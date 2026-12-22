@@ -13,7 +13,7 @@ An interactive, 3D-enhanced personal developer portfolio built with **React 19**
 
 - **Code-Split Three.js WebGL Canvases** — Lazy-loaded via a curated [`src/three-subset.js`](src/three-subset.js) module with viewport-aware pausing, instanced meshes, delta-time animation loops, and custom GPU shaders.
 - **Interactive 3D Skills Constellation** — 12 core skills distributed on a 3D Fibonacci sphere with compositor-only transforms and dynamic canvas web connections.
-- **Holographic Portrait Stage & 3D Tilt Cards** — Ref-driven 3D perspective tilt for the portrait stage and flagship project showcase (`ResearchPilot`).
+- **Holographic Portrait Stage & 3D Tilt Cards** — Ref-driven 3D perspective tilt for the portrait stage and flagship project showcases (**ResearchPilot** & **NovaFlow Revenue Analytics**).
 - **Zero Re-Render Micro-Interactions** — Custom cursor and magnetic buttons powered by `requestAnimationFrame` without triggering React state re-renders.
 - **Live GitHub Activity** — Fetches public repositories for [`@ojas-codes`](https://github.com/ojas-codes) directly from the GitHub API with an honest fallback if rate-limited or offline.
 - **Sticky HUD Navigation & Web Audio SFX** — `IntersectionObserver`-driven scroll spy and optional toggleable Web Audio API sound effects.
@@ -27,7 +27,7 @@ An interactive, 3D-enhanced personal developer portfolio built with **React 19**
 | --- | --- |
 | **About** | Introduction, holographic portrait stage, and developer overview |
 | **Skills** | Interactive 3D constellation covering Python, JavaScript, React.js, FastAPI, LangChain, LangGraph, RAG, MCP, LLM APIs, SQL, Git & GitHub, and Docker |
-| **Projects** | Flagship architectural pipeline showcase featuring **ResearchPilot** (Agentic RAG Research Assistant) |
+| **Projects** | Flagship architectural pipeline showcases featuring **ResearchPilot** (Agentic RAG Research Assistant) and **NovaFlow Revenue Analytics** (SaaS Revenue & Retention Intelligence) |
 | **Experience** | Internship timeline (CRIS & IRCTC) |
 | **GitHub** | Live public repository feed and contribution graph link for `@ojas-codes` |
 | **Contact** | Interactive contact modal and direct social links |
