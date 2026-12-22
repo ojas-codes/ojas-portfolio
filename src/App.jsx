@@ -223,8 +223,7 @@ const PROJECTS_DATA = [
       'BI Dashboard',
       'Docker'
     ],
-    githubUrl: 'https://github.com/ojas-codes/novaflow-revenue-analytics',
-    liveUrl: 'https://ojas-codes.github.io/novaflow-revenue-analytics/'
+    githubUrl: 'https://github.com/ojas-codes/novaflow-revenue-analytics'
   }
 ];
 
@@ -2293,7 +2292,7 @@ const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBli
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div>
               <a
                 href={project.githubUrl}
                 target="_blank"
@@ -2306,20 +2305,6 @@ const FlagshipProjectCard = memo(function FlagshipProjectCard({ project, playBli
                 <span>VIEW ON GITHUB</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
-
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => playBlip?.(740, 0.06)}
-                  title={`Open ${project.title} live dashboard`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-cyan-400/45 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-space text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>LIVE DASHBOARD</span>
-                </a>
-              )}
             </div>
           </div>
         </div>
