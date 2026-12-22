@@ -7,7 +7,6 @@ import {
   VolumeX,
   Menu,
   X,
-  Upload,
   Workflow,
   Bot,
   ShieldCheck,
@@ -19,7 +18,6 @@ import {
   Calendar,
   Cpu,
   Sparkles,
-  RotateCcw,
   Database,
   BarChart3,
   FlaskConical
@@ -1461,12 +1459,9 @@ const ContactWaveCanvas = memo(function ContactWaveCanvas({ THREE }) {
 // HOLOGRAPHIC PORTRAIT STAGE (SEPARATED FLOAT + REF-DRIVEN 3D TILT)
 // ============================================================================
 
-const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
-  const [photoUrl, setPhotoUrl] = useState(null);
-  const [isDragging, setIsDragging] = useState(false);
+const HolographicPortrait = memo(function HolographicPortrait() {
   const stageRef = useRef(null);
   const tiltRef = useRef(null);
-  const fileInputRef = useRef(null);
   const tiltAnimRef = useRef({ tx: 0, ty: 0, cx: 0, cy: 0, rafId: 0, lastTime: 0, rect: null });
   const reducedMotion = useReducedMotion();
 
@@ -1514,21 +1509,6 @@ const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
     state.rafId = requestAnimationFrame(tick);
   }, []);
 
-  const handleFile = useCallback(
-    (file) => {
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        if (typeof ev.target?.result === 'string') {
-          setPhotoUrl(ev.target.result);
-          playBlip?.(780, 0.08, 'triangle');
-        }
-      };
-      reader.readAsDataURL(file);
-    },
-    [playBlip]
-  );
-
   const onPointerEnter = () => {
     if (reducedMotion || !stageRef.current) return;
     tiltAnimRef.current.rect = stageRef.current.getBoundingClientRect();
@@ -1555,29 +1535,8 @@ const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
       onPointerEnter={onPointerEnter}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setIsDragging(true);
-      }}
-      onDragLeave={() => setIsDragging(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setIsDragging(false);
-        handleFile(e.dataTransfer.files?.[0]);
-      }}
-      className={`relative w-full max-w-[430px] mx-auto select-none transition-transform duration-300 ${
-        isDragging ? 'scale-[1.02]' : ''
-      }`}
+      className="relative w-full max-w-[430px] mx-auto select-none"
     >
-      {/* Hidden file input for real portrait upload */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={(e) => handleFile(e.target.files?.[0])}
-      />
-
       {/* Ambient Volumetric Glow Behind Portrait (pure radial gradient — zero blur pass) */}
       <div className="pointer-events-none absolute -inset-10 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(34,211,238,0.2)_0%,rgba(139,92,246,0.12)_42%,transparent_70%)]" />
 
@@ -1586,9 +1545,7 @@ const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
         <span className="w-8 h-[1px] bg-cyan-400/60" />
         <div className="text-right leading-tight">
           <div>HOLO_PROJ // OJAS.M</div>
-          <div className="text-slate-400">
-            {photoUrl ? 'FACIAL_SCAN: 100% VERIFIED' : 'PORTRAIT_SCAN: READY'}
-          </div>
+          <div className="text-slate-400">PORTRAIT_SCAN: ONLINE</div>
         </div>
       </div>
 
@@ -1638,127 +1595,84 @@ const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
             }}
           >
             <div className="relative w-full h-full animate-holo-flicker">
-              {photoUrl ? (
-                <>
-                  {/* Chromatic RGB Separation Ghost Layers */}
-                  <img
-                    src={photoUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover object-top opacity-35 mix-blend-screen translate-x-[3px] -translate-y-[1px]"
-                    style={{ filter: 'hue-rotate(175deg) saturate(1.8) brightness(1.1) blur(0.6px)' }}
+              {/* Holographic AI Engineer Wireframe Bust */}
+              <div className="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-cyan-500/10 via-violet-500/10 to-transparent">
+                <svg
+                  viewBox="0 0 300 340"
+                  className="w-full h-full drop-shadow-[0_0_22px_rgba(34,211,238,0.55)]"
+                  fill="none"
+                >
+                  <defs>
+                    <linearGradient id="holoBustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#A855F7" stopOpacity="0.9" />
+                      <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.2" />
+                    </linearGradient>
+                  </defs>
+                  {/* Shoulders & Torso */}
+                  <path
+                    d="M42 320 C52 246, 95 224, 124 212 L150 232 L176 212 C205 224, 248 246, 258 320"
+                    stroke="url(#holoBustGrad)"
+                    strokeWidth="2"
+                    fill="rgba(34,211,238,0.08)"
                   />
-                  <img
-                    src={photoUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover object-top opacity-30 mix-blend-screen -translate-x-[3px] translate-y-[1px]"
-                    style={{ filter: 'hue-rotate(255deg) saturate(2) brightness(1.05) blur(0.6px)' }}
+                  {/* Neck */}
+                  <path
+                    d="M128 182 L124 214 L150 232 L176 214 L172 182"
+                    stroke="#22D3EE"
+                    strokeWidth="1.5"
+                    fill="rgba(139,92,246,0.08)"
                   />
-
-                  {/* Primary Realistic Portrait Layer (Preserves Actual Face) */}
-                  <img
-                    src={photoUrl}
-                    alt="Ojas Malhotra holographic projection"
-                    className="relative z-10 w-full h-full object-cover object-top"
-                    style={{
-                      filter:
-                        'contrast(1.08) brightness(1.04) saturate(0.95) drop-shadow(0 0 18px rgba(34,211,238,0.45))'
-                    }}
+                  {/* Head & Hair Contour */}
+                  <path
+                    d="M102 128 C100 72, 122 48, 154 50 C186 52, 204 78, 200 132 C198 164, 178 192, 150 194 C122 192, 104 162, 102 128 Z"
+                    stroke="url(#holoBustGrad)"
+                    strokeWidth="2.2"
+                    fill="rgba(34,211,238,0.1)"
                   />
-
-                  {/* Subtle Cyan/Violet Rim Illumination Overlay */}
-                  <div
-                    className="pointer-events-none absolute inset-0 z-20 mix-blend-screen opacity-40"
-                    style={{
-                      background:
-                        'linear-gradient(125deg, rgba(139,92,246,0.38) 0%, transparent 42%, rgba(34,211,238,0.48) 100%)'
-                    }}
+                  {/* Glasses Outline */}
+                  <rect
+                    x="114"
+                    y="112"
+                    width="32"
+                    height="20"
+                    rx="5"
+                    stroke="#67E8F9"
+                    strokeWidth="2"
+                    fill="rgba(34,211,238,0.15)"
                   />
-                </>
-              ) : (
-                /* Default Holographic AI Engineer Wireframe Bust until Real Photo is Dropped/Loaded */
-                <div className="relative w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-cyan-500/10 via-violet-500/10 to-transparent">
-                  <svg
-                    viewBox="0 0 300 340"
-                    className="w-full h-full drop-shadow-[0_0_22px_rgba(34,211,238,0.55)]"
-                    fill="none"
-                  >
-                    <defs>
-                      <linearGradient id="holoBustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#A855F7" stopOpacity="0.9" />
-                        <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.95" />
-                        <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.2" />
-                      </linearGradient>
-                    </defs>
-                    {/* Shoulders & Torso */}
-                    <path
-                      d="M42 320 C52 246, 95 224, 124 212 L150 232 L176 212 C205 224, 248 246, 258 320"
-                      stroke="url(#holoBustGrad)"
-                      strokeWidth="2"
-                      fill="rgba(34,211,238,0.08)"
-                    />
-                    {/* Neck */}
-                    <path
-                      d="M128 182 L124 214 L150 232 L176 214 L172 182"
-                      stroke="#22D3EE"
-                      strokeWidth="1.5"
-                      fill="rgba(139,92,246,0.08)"
-                    />
-                    {/* Head & Hair Contour */}
-                    <path
-                      d="M102 128 C100 72, 122 48, 154 50 C186 52, 204 78, 200 132 C198 164, 178 192, 150 194 C122 192, 104 162, 102 128 Z"
-                      stroke="url(#holoBustGrad)"
-                      strokeWidth="2.2"
-                      fill="rgba(34,211,238,0.1)"
-                    />
-                    {/* Glasses Outline */}
-                    <rect
-                      x="114"
-                      y="112"
-                      width="32"
-                      height="20"
-                      rx="5"
-                      stroke="#67E8F9"
-                      strokeWidth="2"
-                      fill="rgba(34,211,238,0.15)"
-                    />
-                    <rect
-                      x="156"
-                      y="112"
-                      width="32"
-                      height="20"
-                      rx="5"
-                      stroke="#67E8F9"
-                      strokeWidth="2"
-                      fill="rgba(34,211,238,0.15)"
-                    />
-                    <line x1="146" y1="120" x2="156" y2="120" stroke="#67E8F9" strokeWidth="2" />
-                    {/* Neural Mesh Facial Nodes */}
-                    <path
-                      d="M118 152 L150 166 L182 152 M150 96 L150 166 M124 176 L150 184 L176 176"
-                      stroke="#22D3EE"
-                      strokeOpacity="0.45"
-                      strokeWidth="1"
-                    />
-                    {/* Pendant Detail */}
-                    <path
-                      d="M132 218 L150 264 L168 218"
-                      stroke="#E2E8F0"
-                      strokeOpacity="0.7"
-                      strokeWidth="1.2"
-                    />
-                    <path
-                      d="M150 264 L145 273 L155 273 Z M150 273 L145 282 L155 282 Z"
-                      stroke="#22D3EE"
-                      strokeWidth="1.3"
-                    />
-                  </svg>
-                  <div className="absolute bottom-8 px-3 py-1 rounded bg-[#06090F]/85 border border-cyan-400/40 font-mono text-[10px] tracking-widest text-cyan-300">
-                    DROP OR LOAD YOUR REAL PHOTO
-                  </div>
-                </div>
-              )}
+                  <rect
+                    x="156"
+                    y="112"
+                    width="32"
+                    height="20"
+                    rx="5"
+                    stroke="#67E8F9"
+                    strokeWidth="2"
+                    fill="rgba(34,211,238,0.15)"
+                  />
+                  <line x1="146" y1="120" x2="156" y2="120" stroke="#67E8F9" strokeWidth="2" />
+                  {/* Neural Mesh Facial Nodes */}
+                  <path
+                    d="M118 152 L150 166 L182 152 M150 96 L150 166 M124 176 L150 184 L176 176"
+                    stroke="#22D3EE"
+                    strokeOpacity="0.45"
+                    strokeWidth="1"
+                  />
+                  {/* Pendant Detail */}
+                  <path
+                    d="M132 218 L150 264 L168 218"
+                    stroke="#E2E8F0"
+                    strokeOpacity="0.7"
+                    strokeWidth="1.2"
+                  />
+                  <path
+                    d="M150 264 L145 273 L155 273 Z M150 273 L145 282 L155 282 Z"
+                    stroke="#22D3EE"
+                    strokeWidth="1.3"
+                  />
+                </svg>
+              </div>
             </div>
 
             {/* Horizontal CRT Hologram Scanlines */}
@@ -1787,34 +1701,6 @@ const HolographicPortrait = memo(function HolographicPortrait({ playBlip }) {
               <div className="w-40 sm:w-44 h-6 rounded-[50%] bg-[#06090F] border border-cyan-300/70 flex items-center justify-center shadow-[inset_0_0_16px_rgba(34,211,238,0.75)]">
                 <div className="w-24 sm:w-28 h-3 rounded-[50%] bg-cyan-300/80 blur-[2px]" />
               </div>
-            </div>
-
-            {/* Interactive Real Photo Upload / Reset Controls */}
-            <div className="mt-4 flex items-center gap-2.5 z-30">
-              <button
-                type="button"
-                onClick={() => {
-                  playBlip?.(620, 0.06);
-                  fileInputRef.current?.click();
-                }}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/40 font-mono text-[10px] tracking-widest text-cyan-200 uppercase transition-colors"
-              >
-                <Upload className="w-3.5 h-3.5 text-cyan-300" />
-                <span>{photoUrl ? 'CHANGE REAL PHOTO' : 'LOAD REAL PHOTO'}</span>
-              </button>
-              {photoUrl && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    playBlip?.(480, 0.05);
-                    setPhotoUrl(null);
-                  }}
-                  title="Reset hologram"
-                  className="p-1.5 rounded-md bg-white/[0.04] hover:bg-white/[0.1] border border-white/15 text-slate-300 transition-colors"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -3011,7 +2897,7 @@ export default function App() {
 
             {/* Right Column: Interactive Holographic Portrait Projection */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <HolographicPortrait playBlip={playBlip} />
+              <HolographicPortrait />
             </div>
           </div>
 
