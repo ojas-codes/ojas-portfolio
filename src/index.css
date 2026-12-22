@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+html {
+  background-color: #06090f;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: #06090f;
+  overflow-x: hidden;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
+  contain: strict;
+}
+
+.holo-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(34, 211, 238, 0.09) 0px,
+    rgba(34, 211, 238, 0.09) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Custom cursor ring active/hover appearance toggled via class (zero React re-renders) */
+.custom-cursor-ring {
+  border-color: rgba(34, 211, 238, 0.45);
+  background-color: transparent;
+  box-shadow: none;
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.custom-cursor-ring[data-hovering="true"] {
+  border-color: rgb(103, 232, 249);
+  background-color: rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+}
+
+/* Compositor-only keyframes (transform & opacity) */
+@keyframes holoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes holoScanSweep {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(0, 420%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes holoFlicker {
+  0%, 94%, 100% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 0.88;
+  }
+  96% {
+    opacity: 0.98;
+  }
+  97% {
+    opacity: 0.85;
+  }
+  98% {
+    opacity: 1;
+  }
+}
+
+@keyframes holoReveal {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.25;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes preloaderBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-holo-float {
+    animation: holoFloat 6s ease-in-out infinite;
+  }
+  .animate-holo-scan {
+    animation: holoScanSweep 4.6s linear infinite;
+  }
+  .animate-holo-flicker {
+    animation: holoFlicker 7s infinite;
+  }
+  .animate-holo-reveal {
+    animation: holoReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-spin-slow {
+    animation: spinSlow 28s linear infinite;
+  }
+  .animate-spin-reverse {
+    animation: spinReverse 22s linear infinite;
+  }
+  .animate-preloader-bar {
+    animation: preloaderBar 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+/* Pause decorative hero CSS animations when hero is scrolled out of viewport */
+[data-offscreen="true"] .animate-holo-float,
+[data-offscreen="true"] .animate-holo-scan,
+[data-offscreen="true"] .animate-holo-flicker,
+[data-offscreen="true"] .animate-spin-slow,
+[data-offscreen="true"] .animate-spin-reverse {
+  animation-play-state: paused;
+}
